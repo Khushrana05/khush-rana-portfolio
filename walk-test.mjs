@@ -1,0 +1,45 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await b.newPage({viewport:{width:1280,height:720}})
+ const errors=[]
+ p.on('pageerror',e=>{console.log(e.message.slice(0,180));errors.push(e.message.slice(0,140))})
+ p.on('console',m=>{if(m.type()==='error'){console.log(m.text().slice(0,230));errors.push(m.text().slice(0,120))}})
+ p.setDefaultTimeout(25000)
+ const snap=async name=>p.screenshot({path:name+'.jpg',quality:90})
+ await p.goto(new URL('./Khush-Rana.html',import.meta.url).href)
+ await p.waitForSelector('.ready',{state:'attached'})
+ await p.waitForTimeout(500)
+ await p.click('.p3')
+ await p.waitForTimeout(960);await snap('door')
+ await p.waitForSelector('#inside:visible')
+ await p.waitForTimeout(220);await snap('room3')
+ const tag=p.locator('[data-spot="1"]')
+ const a=await tag.boundingBox()
+ await p.keyboard.down('w');await p.waitForTimeout(700);await p.keyboard.up('w');await p.waitForTimeout(440)
+ const c=await tag.boundingBox()
+ assert.ok(Math.abs(a.y-c.y)>6)
+ await snap('walk')
+ await tag.click()
+ await p.waitForTimeout(840);await snap('details')
+ assert.equal(await p.textContent('section h3'),'Multitasking AI Chatbot')
+ await p.keyboard.press('Escape')
+ await p.waitForSelector('#inside:visible')
+ await p.keyboard.press('Escape')
+ await p.waitForSelector('body:not(.interior)')
+ await p.emulateMedia({reducedMotion:'reduce'})
+ for(const i of [1,2,3,4,5,6]){
+  await p.click('nav [data-go="'+i+'"]')
+  await p.waitForSelector('#inside:visible');await p.waitForTimeout(210)
+  await snap('room'+i)
+  assert.equal(await p.locator('section').count(),0)
+  await p.click('#insideAction');await p.waitForSelector('section')
+  await p.click('[data-dismiss]')
+ }
+ await p.setViewportSize({width:390,height:844});await p.click('nav [data-go="3"]')
+ await p.waitForTimeout(400);await snap('mobile-room')
+ assert.deepEqual(errors,[])
+ console.log('Interior navigation OK')
+}finally{await b.close()}
+

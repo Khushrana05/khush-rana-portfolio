@@ -1,0 +1,17 @@
+node_modules/
+dist/
+archive/
+vercel-hosting/
+.vercel/
+.openai/
+.env
+.env.*
+*.log
+/*.jpg
+/*.cjs
+/Khush-Rana.html
+*.pdf
+*.zip
+*.tar
+.DS_Store
+Thumbs.db

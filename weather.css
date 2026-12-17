@@ -1,0 +1,32 @@
+#weather{color:#285945;background:#e8eedc}
+#weather[aria-expanded=true]{background:#214838;color:#fff8df}
+#weather svg{width:22px;height:22px}
+#climate{position:absolute;right:0;top:calc(100% + 10px);width:min(405px,92vw);max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;background:#fff9eb;color:#213e32;border:1px solid #fff0d4;border-radius:22px;box-shadow:0 18px 58px #101b1566,0 4px 7px #38230924;padding:0 18px 13px;scrollbar-width:thin;animation:weatherIn .22s ease-out}
+@keyframes weatherIn{from{opacity:0;transform:translateY(-7px)}}
+.weatherHead{display:flex;justify-content:space-between;align-items:center;margin:0 -18px;padding:15px 14px 15px 20px;background:repeating-linear-gradient(174deg,#ffc47e08 0 2px,#290d0009 3px 5px,transparent 6px 9px),linear-gradient(105deg,#48291c,#78432a 65%,#502f20);color:#fff9e8}
+.weatherHead strong{display:block;font:700 24px Georgia,serif;letter-spacing:-.6px}
+.weatherHead output{display:block;font-size:13px;color:#ffdf9e;margin-top:4px}
+.weatherHead button{border-radius:50%;width:44px;height:44px;background:#ffefcb1f;color:white}
+#climate h3{font:700 17px Georgia,serif;margin:15px 0 9px}
+#climate button{touch-action:manipulation}
+#climate button svg{width:19px;height:19px;flex-shrink:0}
+.seasons,.skies{display:grid;gap:6px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#climate [aria-pressed]{border:1px solid #dfd7c3;background:#fffcf4;border-radius:12px;font-size:12px;transition:background .25s,color .25s,border-color .25s}
+#climate [aria-pressed=false]:hover{border-color:#55846d;color:#215a42}
+#climate [aria-pressed=true]{color:white;background:#24543e;border-color:#24543e;box-shadow:0 2px 4px #224a4021}
+#climate .seasons button{overflow:hidden;display:flex;flex-direction:column;gap:7px;padding-bottom:8px;font-size:clamp(10px,2.7vw,12px);letter-spacing:-.2px}
+#climate .seasons svg{width:100%;height:51px;transition:transform .26s}
+.seasons button[aria-pressed=true] svg{transform:scale(1.07)}
+.skies{grid-template-columns:1fr 1fr}
+#climate .skies button{min-height:44px;justify-content:flex-start;padding:0 11px;gap:9px;font-size:13px}
+.skies button:last-child{grid-column:1/-1}
+#resetEnvironment{width:100%;height:44px;margin-top:12px;border-top:1px solid #e8dcc7;font-size:13px}
+#climate button:focus-visible{outline:3px solid #e39d40;outline-offset:1px}
+body.fallback #weather,body.fallback #climate{display:none}
+header:has(#climate:not([hidden])){z-index:15}
+@media(max-width:800px),(max-aspect-ratio:1/1){#climate{max-height:calc(100dvh - 145px - env(safe-area-inset-bottom))}.utilities #weather{width:41px;height:41px}#climate .skies button{font-size:12px;padding:0 6px;gap:5px}.seasons{gap:3px}#climate{padding-inline:12px}.weatherHead{margin-inline:-12px}}
+@media(max-height:500px){#climate{max-height:calc(100dvh - 74px)}}
+@media(prefers-reduced-motion:reduce){#climate{animation:none}}
+
+@media(max-width:365px){#climate .seasons button{font-size:9px}#climate .skies button{font-size:11px}#climate .seasons svg{height:42px}}
+#climate button[aria-pressed=true]:hover{background:#194632;color:white}

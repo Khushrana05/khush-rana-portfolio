@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210">
+<rect width="360" height="210" fill="#f0c785"/>
+<g transform="translate(180 105) skewY(-10) scale(1 .8)" fill="none" stroke="#825636" stroke-width="2">
+<path d="M-144-99H144V-14H-144ZM-144 99H144V14H-144Z"/>
+<path d="M-96-99V-14M-48-99V-14M0-99V-14M48-99V-14M96-99V-14M-96 99V14M-48 99V14M0 99V14M48 99V14M96 99V14"/>
+<g fill="#344968" stroke="#9ebee0"><rect id="car" x="-137" y="-92" rx="9" width="34" height="70"/><use href="#car" x="48"/><use href="#car" x="240"/><use href="#car" x="96" y="113"/><use href="#car" x="192" y="113"/></g>
+<path fill="#14443e" stroke="#4ef3c2" d="M0-99H48V-14H0Z"/>
+<path stroke="#55ffce" stroke-dasharray="6" stroke-width="4" d="M-170 0H24V-50"/>
+</g><path fill="#ff6e27" d="M204 63Q167 15 204 13Q241 15 204 63"/><circle cx="204" cy="32" r="8" fill="#f0c785"/></svg>

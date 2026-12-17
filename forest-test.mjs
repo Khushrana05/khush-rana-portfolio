@@ -1,0 +1,33 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+ const p=await b.newPage({viewport:{width:960,height:620}})
+ p.setDefaultTimeout(60000)
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,200))})
+ await p.addInitScript(()=>{const Base=window.AudioContext;window.AudioContext=class extends Base{constructor(){super();window.audioTest=this}}})
+ await p.goto(new URL('./Khush-Rana.html',import.meta.url).href)
+ await p.waitForSelector('body[data-mode="driving"]')
+ assert.equal(await p.evaluate(()=>!!window.audioTest),false)
+ await p.click('#audio')
+ await p.waitForFunction(()=>window.audioTest?.state==='running')
+ await p.waitForTimeout(400)
+ await p.screenshot({path:'forest.jpg',quality:90})
+ await p.click('#audio')
+ assert.equal(await p.getAttribute('#audio','aria-pressed'),'false')
+ await p.keyboard.press('f')
+ await p.waitForSelector('body[data-mode="walking"]')
+ await p.keyboard.press('f')
+ await p.waitForSelector('body[data-mode="driving"]')
+ await p.click('[data-route="3"]')
+ await p.waitForSelector('#near[data-go="3"]:visible')
+ console.log('Audio toggle, boarding and bridge crossing passed')
+ await p.evaluate(()=>document.querySelector('canvas').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext())
+ await p.waitForSelector('.fallback')
+ await p.click('nav [data-go="3"]')
+ await p.waitForSelector('section')
+ assert.deepEqual(errors,[])
+ console.log('Fallback passed')
+}finally{await b.close()}
